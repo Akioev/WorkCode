@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Мини-плеер: плавающая карточка над навигацией -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/miniPlayer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone"
+        app:cardBackgroundColor="@color/mini_surface"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="1dp"
+        app:strokeWidth="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="10dp">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/miniCover"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:contentDescription="Обложка"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/cover_gradient_placeholder"
+                    app:shapeAppearanceOverlay="@style/CoverShape" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/miniTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/text"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/miniArtist"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/text_dim"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/miniPlay"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Play/Pause"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_play_small" />
+
+                <ImageButton
+                    android:id="@+id/miniNext"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="16dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Next"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_skip_forward_small" />
+            </LinearLayout>
+
+            <!-- Тонкая перематываемая полоса внизу карточки: 2dp у нижнего края -->
+            <SeekBar
+                android:id="@+id/miniSeek"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:maxHeight="2dp"
+                android:minHeight="2dp"
+                android:paddingStart="0dp"
+                android:paddingTop="0dp"
+                android:paddingEnd="0dp"
+                android:paddingBottom="0dp"
+                android:progressDrawable="@drawable/mini_seek_bg"
+                android:splitTrack="false"
+                android:thumb="@null" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Нижняя навигация: четыре раздела с едиными иконками -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg"
+        android:orientation="horizontal"
+        android:paddingTop="6dp">
+
+        <LinearLayout
+            android:id="@+id/tabLibrary"
+            style="@style/TabButton">
+
+            <ImageView
+                android:id="@+id/tabLibraryIcon"
+                style="@style/TabIcon"
+                android:contentDescription="Главная"
+                android:src="@drawable/ic_nav_home" />
+
+            <TextView
+                android:id="@+id/tabLibraryLabel"
+                style="@style/TabLabel"
+                android:text="Главная" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabSearch"
+            style="@style/TabButton">
+
+            <ImageView
+                android:id="@+id/tabSearchIcon"
+                style="@style/TabIcon"
+                android:contentDescription="Поиск"
+                android:src="@drawable/ic_search" />
+
+            <TextView
+                android:id="@+id/tabSearchLabel"
+                style="@style/TabLabel"
+                android:text="Поиск" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabCollection"
+            style="@style/TabButton">
+
+            <ImageView
+                android:id="@+id/tabCollectionIcon"
+                style="@style/TabIcon"
+                android:contentDescription="Коллекция"
+                android:src="@drawable/ic_library" />
+
+            <TextView
+                android:id="@+id/tabCollectionLabel"
+                style="@style/TabLabel"
+                android:text="Коллекция" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabOnline"
+            style="@style/TabButton">
+
+            <ImageView
+                android:id="@+id/tabOnlineIcon"
+                style="@style/TabIcon"
+                android:contentDescription="Онлайн"
+                android:src="@drawable/ic_cloud" />
+
+            <TextView
+                android:id="@+id/tabOnlineLabel"
+                style="@style/TabLabel"
+                android:text="Онлайн" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

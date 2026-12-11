@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Минималистичная нота для заглушки: тонкий приглушённый контур -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:strokeWidth="1.4"
+        android:strokeColor="#FF4A4A52"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M38,20v26a6,6 0 1 1 -4,-5.6V27l-12,3v19a6,6 0 1 1 -4,-5.6V30z" />
+</vector>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!--
+      Библиотека для активного таба: залитая карточка, внутри которой
+      строки-вырезы (fillType evenOdd). Под сплошным жёлтым тинтом
+      BottomNavigationView вырезы остаются прозрачными, поэтому иконка
+      читается как список, а не как жёлтый квадрат.
+    -->
+    <path
+        android:fillType="evenOdd"
+        android:fillColor="#FFD84D"
+        android:pathData="M5,3h14a2,2 0 0 1 2,2v14a2,2 0 0 1 -2,2H5a2,2 0 0 1 -2,-2V5a2,2 0 0 1 2,-2z
+                          M7,7.2h10v1.8h-10z
+                          M7,11.1h10v1.8h-10z
+                          M7,15h6v1.8h-6z" />
+</vector>

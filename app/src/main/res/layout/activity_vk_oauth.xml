@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Нативная форма входа в VK Музыку -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <!-- Верхняя панель: назад и заголовок -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
+
+        <ImageButton
+            android:id="@+id/oauthBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="start|center_vertical"
+            android:background="@drawable/ripple_circle"
+            android:contentDescription="Назад"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_arrow_back" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Вход в VK Музыку"
+            android:textColor="@color/text"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Войдите, чтобы слушать свои треки, рекомендации и плейлисты"
+                android:textColor="@color/text_dim"
+                android:textSize="13sp" />
+
+            <!-- Телефон или email -->
+            <EditText
+                android:id="@+id/vkLoginInput"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/vk_field_bg"
+                android:hint="Телефон или email"
+                android:imeOptions="actionNext"
+                android:inputType="textEmailAddress"
+                android:maxLines="1"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/text"
+                android:textColorHint="#8E8E93"
+                android:textCursorDrawable="@drawable/accent_cursor"
+                android:textSize="15sp" />
+
+            <!-- Пароль с кнопкой показать/скрыть -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/vk_field_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/vkPasswordInput"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Пароль"
+                    android:imeOptions="actionDone"
+                    android:inputType="textPassword"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="8dp"
+                    android:singleLine="true"
+                    android:textColor="@color/text"
+                    android:textColorHint="#8E8E93"
+                    android:textCursorDrawable="@drawable/accent_cursor"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/vkPasswordToggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="16dp"
+                    android:singleLine="true"
+                    android:text="Показать"
+                    android:textColor="#8E8E93"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Переключатель клиента -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/vkClientKate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:gravity="center"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="Kate Mobile"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/vkClientAndroid"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="8dp"
+                    android:gravity="center"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="VK Android"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- 2FA -->
+            <LinearLayout
+                android:id="@+id/vkTwoFactorBlock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/vk_extra_bg"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/vkTwoFactorHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Код подтверждения"
+                    android:textColor="#E0E0E0"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/vkTwoFactorInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/vk_field_bg"
+                    android:hint="Код из SMS или приложения"
+                    android:imeOptions="actionDone"
+                    android:inputType="number"
+                    android:maxLines="1"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:textColor="@color/text"
+                    android:textColorHint="#8E8E93"
+                    android:textCursorDrawable="@drawable/accent_cursor"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/vkSmsCode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:padding="4dp"
+                    android:text="Отправить код по SMS"
+                    android:textColor="@color/accent"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Капча -->
+            <LinearLayout
+                android:id="@+id/vkCaptchaBlock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/vk_extra_bg"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Введите символы с картинки"
+                    android:textColor="#E0E0E0"
+                    android:textSize="13sp" />
+
+                <ImageView
+                    android:id="@+id/vkCaptchaImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:layout_marginTop="10dp"
+                    android:contentDescription="Капча VK"
+                    android:scaleType="fitCenter" />
+
+                <EditText
+                    android:id="@+id/vkCaptchaInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/vk_field_bg"
+                    android:hint="Символы с картинки"
+                    android:imeOptions="actionDone"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:textColor="@color/text"
+                    android:textColorHint="#8E8E93"
+                    android:textCursorDrawable="@drawable/accent_cursor"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- Ошибка -->
+            <TextView
+                android:id="@+id/vkError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/vk_error_bg"
+                android:padding="12dp"
+                android:textColor="#FF8A80"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <!-- Кнопка входа -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/vkSubmit"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="18dp"
+                android:stateListAnimator="@null"
+                android:text="Войти"
+                android:textAllCaps="false"
+                android:textColor="@color/on_primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/accent"
+                app:cornerRadius="24dp"
+                app:elevation="0dp"
+                app:rippleColor="#33000000" />
+
+            <ProgressBar
+                android:id="@+id/vkLoading"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:indeterminateTint="@color/accent"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

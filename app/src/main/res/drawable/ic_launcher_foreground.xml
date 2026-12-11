@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Передний план: жёлтые полосы эквалайзера в безопасной зоне адаптивной иконки -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M30,45v18M42,39v30M54,34v40M66,41v26M78,46v16"
+        android:strokeColor="#FFD84D"
+        android:strokeLineCap="round"
+        android:strokeWidth="7" />
+</vector>

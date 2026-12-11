@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "workcode": {
+            "type": "http",
+            "url": "https://codeassist-mcp-relay.lucena-tyronscott.workers.dev/v2/c/qTvML8DDsu0d4G-NAVl-FRK6vxB_lHsvE1xZ8haYQaU/mcp"
+        }
+    }
+}

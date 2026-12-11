@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#FFD84D</color>
+    <color name="on_primary">#141000</color>
+    <color name="ic_launcher_background">#0B1220</color>
+
+    <!-- Premium Dark Music Player -->
+    <color name="bg">#080808</color>
+    <color name="panel">#191919</color>
+    <color name="panel_high">#232323</color>
+    <color name="accent">#FFD84D</color>
+    <color name="text">#FFFFFF</color>
+    <color name="text_dim">#999999</color>
+    <color name="text_inactive">#666666</color>
+    <color name="text_chip_inactive">#A0A0A0</color>
+    <color name="divider">#232323</color>
+
+    <!-- Нижняя часть приложения -->
+    <color name="mini_surface">#171717</color>
+    <color name="progress_rest">#454545</color>
+    <color name="nav_inactive">#999999</color>
+    <color name="cover_placeholder_bg">#222222</color>
+</resources>

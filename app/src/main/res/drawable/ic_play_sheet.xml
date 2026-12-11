@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp"
+    android:height="18dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Маленький Play для акцентной кнопки -->
+    <path
+        android:pathData="M7,4.5l12,7.5l-12,7.5z"
+        android:fillColor="#141000" />
+</vector>
